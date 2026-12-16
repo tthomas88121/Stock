@@ -1,54 +1,23 @@
-# =========================================
 # Python
-# =========================================
 __pycache__/
 *.pyc
 .venv/
-.env
+.pytest_cache/
 
-# =========================================
-# Models
-# =========================================
+# Secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Rebuilt on every run
+models/
 *.pkl
 *.joblib
-
-# =========================================
-# Large generated stock data
-# =========================================
-data/price/
-data/processed/
-data/raw/
-
-# Generated datasets
-data/cleaned_dataset.csv
-data/feature_importance.csv
-data/merged_dataset.csv
-
-# Temporary src data
 src/data/
+/data/*
+!/data/predictions/
+!/data/model_metrics.json
 
-# =========================================
-# Jupyter / notebooks
-# =========================================
 .ipynb_checkpoints/
 notebooks/
-
-# =========================================
-# VSCode
-# =========================================
 .vscode/
-
-# =========================================
-# KEEP IMPORTANT TRACKING FILES
-# =========================================
-!data/predictions_history.csv
-!data/prediction_evaluation.csv
-!data/model_metrics.json
-!data/training_features.json
-
-# Keep outputs
-!outputs/
-!outputs/*.csv
-
-# Keep stock list
-!stock_list.csv

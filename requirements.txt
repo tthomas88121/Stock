@@ -1,11 +1,10 @@
-pandas
+pandas>=2.2
 numpy
-yfinance
+pyarrow
+yfinance>=0.2.60
 scikit-learn
-xgboost
+xgboost>=2.0
 requests
-beautifulsoup4
-lxml
 joblib
-streamlit
-plotly
+streamlit>=1.50
+plotly>=5.20

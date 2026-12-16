@@ -2,7 +2,6 @@ name: Daily Stock Update
 
 on:
   workflow_dispatch:
-
   schedule:
     - cron: "30 22 * * 1-5"
 
@@ -16,53 +15,37 @@ concurrency:
 jobs:
   daily-update:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 120
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: true
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt pytest
 
-      - name: Daily Update
-        run: |
-          python src/daily_update.py
+      - name: Test
+        run: python -m pytest -q
 
-      - name: Train Model
-        run: |
-          python src/model_train.py
-
-      - name: Evaluate Predictions
-        run: |
-          python src/evaluate_predictions.py
-
-      - name: Generate Predictions
-        run: |
-          python src/predict.py
+      - name: Run the daily pipeline
+        env:
+          # Optional. Without these the history simply stays in the repo.
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python src/daily_pipeline.py
 
       - name: Commit updated files
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-
-          git add outputs/*.csv || true
-          git add data/predictions_history.csv || true
-          git add data/prediction_evaluation.csv || true
-          git add data/model_metrics.json || true
-          git add data/training_features.json || true
-
-          git status
-
-          git commit -m "Auto daily stock update" || echo "No changes to commit"
-          git pull --rebase origin main || true
-          git push origin main
+          git add -A outputs data/predictions data/model_metrics.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Auto daily stock update"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

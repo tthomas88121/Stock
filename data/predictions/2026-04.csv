@@ -1,0 +1,5 @@
+symbol,prediction_date,target_date,today_close,predicted_close,predicted_return,predicted_direction,actual_date,actual_close,actual_return,actual_direction,direction_correct
+1589.TW,2026-04-07,2026-04-08,5.54,5.62844,0.0159644,UP,2026-04-08,5.54,0,FLAT,
+4804.TWO,2026-04-14,2026-04-15,3.27,3.37111,0.0309191,UP,2026-04-15,3.27,0,FLAT,
+6236.TWO,2026-04-23,2026-04-24,19.05,19.042,-0.000421839,DOWN,2026-04-24,19.05,0,FLAT,
+1435.TW,2026-04-29,2026-04-30,12.85,12.8701,0.00156492,UP,2026-04-30,12.85,0,FLAT,
